@@ -1,4 +1,4 @@
-#$Header: /home/cvs/date-sundayletter/lib/Date/SundayLetter.pm,v 1.10 2002/08/29 23:33:13 rbowen Exp $
+#$Header: /cvsroot/date-sundayletter/lib/Date/SundayLetter.pm,v 1.11 2002/08/30 00:22:58 rbowen Exp $
 package Date::SundayLetter;
 use Date::Leapyear;
 use strict;
@@ -6,12 +6,9 @@ use strict;
 BEGIN {
 	use Exporter ();
 	use vars qw ($VERSION @ISA @EXPORT @EXPORT_OK %EXPORT_TAGS);
-	$VERSION     = (qw'$Revision: 1.10 $')[1];
+	$VERSION     = (qw'$Revision: 1.11 $')[1];
 	@ISA         = qw (Exporter);
-	#Give a hoot don't pollute, do not export more than needed by default
 	@EXPORT      = qw (sundayletter letter);
-	@EXPORT_OK   = qw ();
-	%EXPORT_TAGS = ();
 }
 
 # Documentation {{{
@@ -55,7 +52,7 @@ day of the week of January 1:
 In leap years, you have two Sunday Letters. After leap day, you have a
 Sunday Letter calculated with the usual formulae. Before leap day, the
 Sunday Letter is one place ahead of that (with A being considered one
-latter after G).
+letter after G).
 
 Given the Sunday Letter and the Golden Number (see
 Date::GoldenNumber), you can immediately look up the dates for Easter
