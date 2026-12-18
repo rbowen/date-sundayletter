@@ -5,8 +5,7 @@ use Test::More;
 use Date::SundayLetter;
 
 # Bad input must croak with a clear message, from the caller's line.
-TODO: {
-    local $TODO = 'bad years are not checked yet';
+{
     for my $bad ( undef, '', 'abc', '19x9', 1999.5, '1e3', [] ) {
         my $show = defined $bad ? ( ref $bad ? 'a reference' : "'$bad'" ) : 'undef';
         my @warnings;

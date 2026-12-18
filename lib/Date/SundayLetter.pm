@@ -1,15 +1,13 @@
-#$Header: /cvsroot/date-sundayletter/lib/Date/SundayLetter.pm,v 1.11 2002/08/30 00:22:58 rbowen Exp $
 package Date::SundayLetter;
-use Date::Leapyear;
 use strict;
+use warnings;
+use Carp;
 
-BEGIN {
-	use Exporter ();
-	use vars qw ($VERSION @ISA @EXPORT @EXPORT_OK %EXPORT_TAGS);
-	$VERSION     = '1.12';
-	@ISA         = qw (Exporter);
-	@EXPORT      = qw (sundayletter letter);
-}
+require Exporter;
+our @ISA       = qw(Exporter);
+our @EXPORT    = qw( sundayletter letter );
+our @EXPORT_OK = qw( parameter );
+our $VERSION = '1.13';
 
 # Documentation {{{
 
@@ -97,16 +95,21 @@ LICENSE file included with this module.
 
 # sub sundayletter {{{
 
-sub letter { return sundayletters(@_) }
+sub sundayletter { return _letters( _year( 'sundayletter', @_ ) ) }
+sub letter       { return _letters( _year( 'letter',       @_ ) ) }
 
-sub sundayletters {
+# The name the code used to have. sundayletter() is the documented name;
+# this one stays so old code keeps working.
+sub sundayletters { return _letters( _year( 'sundayletters', @_ ) ) }
+
+sub _letters {
     my $year = shift;
-    
+
     my @letters = qw(A G F E D C B);
 
     my $p = parameter($year);
 
-    my $q = int($year / 4); # divide by 4, discard remainder
+    my $q = _floor_div( $year, 4 ); # divide by 4, discard remainder
     my $t = $year + $q + $p; # Add quotient to year, and add
                              # the parameter.
     my $d = $t % 7; # Remainder when divided by 7 gives the
@@ -114,7 +117,7 @@ sub sundayletters {
                     # of the year.
 
     my $letter;
-    if (Date::Leapyear::isleap( $year )) {
+    if ( _isleap($year) ) {
         $letter = $letters[$d-1] . $letters[$d] ;
     } else {
         $letter = $letters[$d];
@@ -130,13 +133,45 @@ sub parameter {
 # calendar is from the Julian calendar. It has roughly to do with the
 # fact that the Gregorian calendar observes leap year on the 4-century
 # mark, and the Julian calendar does not.
-    my $year = shift;
+    my $year = _year( 'parameter', @_ );
 
-    my $S = int ($year / 100 );
-    my $P = ( int( $S/4 ) - $S ) % 7;
+    my $S = _floor_div( $year, 100 );
+    my $P = ( _floor_div( $S, 4 ) - $S ) % 7;
 
     return $P;
 } # }}}
+
+# One whole-number year, or croak from the caller's line.
+sub _year {
+    my $name = shift;
+    croak "$name() takes one year" if @_ > 1;
+    my $year = shift;
+    croak "Year must be an integer, not " . _show($year)
+        unless defined $year && !ref $year && $year =~ /\A-?\d+\z/;
+    return $year;
+}
+
+sub _show {
+    my $value = shift;
+    return 'undef'       unless defined $value;
+    return 'a reference' if ref $value;
+    return "'$value'";
+}
+
+# Gregorian leap year rule.
+sub _isleap {
+    my $y = shift;
+    return ( $y % 4 == 0 && $y % 100 != 0 ) || $y % 400 == 0;
+}
+
+# Division that rounds down, so years before 1 AD work. Perl's int()
+# rounds toward zero.
+sub _floor_div {
+    my ( $a, $b ) = @_;
+    my $q = int( $a / $b );
+    $q-- if $q * $b > $a;
+    return $q;
+}
 
 1;
 

@@ -64,14 +64,12 @@ sub disagreements {
 is_deeply( disagreements( 1 .. 9999 ), [], 'letter() agrees with the reference for every year from 1 to 9999' );
 
 # Year 0 and earlier (astronomical numbering: year 0 is 1 BC).
-TODO: {
-    local $TODO = 'years before 1 AD: int() truncates toward zero';
+{
     is_deeply( disagreements( -800 .. 0 ), [], 'letter() agrees with the reference for years -800 to 0' );
 }
 
 # sundayletter() is the name the SYNOPSIS gives; it must give the same answers.
-TODO: {
-    local $TODO = 'sundayletter() is exported but the sub is named sundayletters';
+{
     my $ok = eval { sundayletter(1996) eq letter(1996) };
     ok( $ok, 'sundayletter(1996) works and equals letter(1996)' );
     my $same = 1;

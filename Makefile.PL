@@ -6,7 +6,7 @@ WriteMakefile(
     VERSION_FROM => 'lib/Date/SundayLetter.pm', # finds $VERSION
     AUTHOR       => 'Rich Bowen (rbowen@rcbowen.com)',
     ABSTRACT     => 'Calculates the Sunday Letters for a given year',
-    PREREQ_PM    => { Date::Leapyear => 0,
+    PREREQ_PM    => { Carp => 0, Exporter => 0,
                       Test::More     => 0,
                     },
 );

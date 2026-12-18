@@ -87,8 +87,7 @@ TODO: {
 }
 
 # The SYNOPSIS, run
-TODO: {
-    local $TODO = 'sundayletter() does not exist yet';
+{
     is( eval { Date::SundayLetter::sundayletter(1996) }, 'GF', 'SYNOPSIS: sundayletter(1996)' );
 }
 is( Date::SundayLetter::letter(1996), 'GF', 'SYNOPSIS: letter(1996)' );
