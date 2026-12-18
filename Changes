@@ -36,3 +36,8 @@ Revision history for Perl extension Date::SundayLetter.
     - strict, warnings, our; no CVS keywords. The tests use done_testing.
     - MANIFEST listed a ChangeLog that no longer exists; this file now
       holds the old ChangeLog's history.
+
+1.14  2026-12-18
+    - Relicensed under the Apache License, Version 2.0.
+    - Makefile.PL: LICENSE, minimum Perl, test-only prerequisites, and
+      links to the GitHub repository and issue tracker.
