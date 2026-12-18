@@ -3,3 +3,10 @@ Revision history for Perl extension Date::SundayLetter.
 1.01  Sun Aug 05 16:07:15 2001
 	- original version; created by ExtUtils::ModuleMaker 0.20102
 
+
+1.12  2026-12-18
+    - Tests first: t/04reference.t checks every year from -800 to 9999
+      against an independent method, and against DateTime::Event::Easter
+      when it is installed. t/05errors.t and t/06hygiene.t check bad input,
+      the code, the license and the docs. What fails today is in TODO
+      blocks.

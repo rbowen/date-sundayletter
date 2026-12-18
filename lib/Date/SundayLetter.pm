@@ -6,7 +6,7 @@ use strict;
 BEGIN {
 	use Exporter ();
 	use vars qw ($VERSION @ISA @EXPORT @EXPORT_OK %EXPORT_TAGS);
-	$VERSION     = (qw'$Revision: 1.11 $')[1];
+	$VERSION     = '1.12';
 	@ISA         = qw (Exporter);
 	@EXPORT      = qw (sundayletter letter);
 }
