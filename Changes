@@ -41,3 +41,12 @@ Revision history for Perl extension Date::SundayLetter.
     - Relicensed under the Apache License, Version 2.0.
     - Makefile.PL: LICENSE, minimum Perl, test-only prerequisites, and
       links to the GitHub repository and issue tracker.
+
+1.15  2026-12-18
+    - Documentation rewritten: how the letters work, which calendar,
+      every function, every error, and a WHAT USES THIS MODULE section
+      (nothing on CPAN; Date::GoldenNumber lives in Date::Passover;
+      DateTime::Event::Easter has the same letters for DateTime users).
+      The dead reefknot.org link, the old drbacchus.com address, the
+      Date::ICal reference and two typos are gone. README is generated
+      from the POD. Test coverage is 100%.

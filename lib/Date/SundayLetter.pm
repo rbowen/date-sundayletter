@@ -7,7 +7,7 @@ require Exporter;
 our @ISA       = qw(Exporter);
 our @EXPORT    = qw( sundayletter letter );
 our @EXPORT_OK = qw( parameter );
-our $VERSION = '1.14';
+our $VERSION = '1.15';
 
 # Documentation {{{
 
@@ -18,25 +18,26 @@ Date::SundayLetter - Calculates the Sunday Letters for a given year
 =head1 SYNOPSIS
 
   use Date::SundayLetter;
-  $letter = sundayletter( 1996 );
+  $letter = sundayletter( 1996 );   # 'GF'
 
-  - or just - 
+  # - or just -
 
-  $letter = letter( 1996 );
+  $letter = letter( 1996 );         # 'GF'
+  $letter = letter( 2026 );         # 'D'
 
 =head1 DESCRIPTION
 
 Sunday Letters are an important concept from calendrics. Stated very
-simply, the sunday letter represents how many days after January 1 the
-first Sunday of the year is. Knowing the makes it easy to calculate
-the day of the week of a given day, when Easter falls, and a variety
-of other things.
+simply, the Sunday letter says which day of the first week of January is
+the first Sunday of the year. Knowing it makes it easy to work out the day
+of the week of any date in that year, when Easter falls, and a variety of
+other things.
 
-There is a full treatment of Sunday Latters in The Oxford Companion to
-the Year (Blackburn, Holford-Strevens).
-
-For example, the following table shows the Sunday Letters, given the
-day of the week of January 1:
+Label 1 January C<A>, 2 January C<B>, and so on to 7 January C<G>, then
+start again at C<A> on 8 January, all through the year. Every Sunday of the
+year then has the same letter, and that is the year's Sunday letter. The
+following table shows the Sunday letter for each day of the week that
+1 January can fall on:
 
  1 January      First Sunday    Sunday Letter
  Sunday         1 January       A
@@ -47,29 +48,123 @@ day of the week of January 1:
  Friday         3 January       C
  Saturday       2 January       B
 
-In leap years, you have two Sunday Letters. After leap day, you have a
-Sunday Letter calculated with the usual formulae. Before leap day, the
-Sunday Letter is one place ahead of that (with A being considered one
-letter after G).
+In leap years, you have two Sunday Letters. The labels skip 29 February,
+so from 1 March on, every Sunday carries the letter before the one it had
+in January and February (with A being considered one letter after G). The
+first letter is for January and February, the second for the rest of the
+year: 2000 is C<BA>, and 2024 is C<GF>.
 
-Given the Sunday Letter and the Golden Number (see
-Date::GoldenNumber), you can immediately look up the dates for Easter
-(Gregorian or Julian) in a simple table. That is, if you happen to
-have said table. I'll try to put this table on my web site, but I need
-to ask the authors of The Oxford Companion first.
+There is a full treatment of Sunday Letters in The Oxford Companion to the
+Year (Blackburn and Holford-Strevens).
 
-=head1 SUPPORT
+Given the Sunday Letter and the Golden Number (see L<Date::GoldenNumber>),
+you can immediately look up the dates for Easter (Gregorian or Julian) in
+a simple table. That is, if you happen to have said table.
 
-For support, email me directly (drbacchus@drbacchus.com) or subscribe
-to datetime@perl.org (see http://lists.perl.org/ for subscription
-information) and ask there.
+=head2 Which calendar
+
+The letters are for the Gregorian calendar, with its rules used for every
+year, including years before it began in 1582. Year 0 is 1 BC, and negative
+years count back from there, as astronomers number them. For the Julian
+calendar's letters, which differ, see C<eastern_sunday_letter> in
+L<DateTime::Event::Easter>.
+
+=head1 FUNCTIONS
+
+Both C<sundayletter> and C<letter> are exported by default.
+
+=head2 sundayletter
+
+  $letter = sundayletter( $year );
+
+Returns the year's Sunday letter: one letter from C<A> to C<G>, or two in a
+leap year (January and February first, then the rest of the year).
+
+=head2 letter
+
+  $letter = letter( $year );
+
+The same as L</sundayletter>, with a shorter name.
+
+=head2 parameter
+
+  use Date::SundayLetter qw(parameter);
+  $p = parameter( $year );
+
+The "parameter" used in the calculation: a number from 0 to 6 that tracks
+how far the Gregorian calendar has drifted from the Julian one, because
+the Gregorian calendar skips three leap days every four centuries. It is
+the same for every year of a century. Not exported unless you ask for it.
+
+=head2 sundayletters
+
+The function's old name, kept so code that called it keeps working. Use
+L</sundayletter>.
+
+=head1 ERRORS
+
+All of these croak, so the message names the line of your code that made
+the call.
+
+=over 4
+
+=item Year must be an integer, not '...'
+
+The year is undefined, empty, a reference, or not a whole number (C<1999.5>
+and C<1e3> are not years). Negative years are fine.
+
+=item sundayletter() takes one year
+
+=item letter() takes one year
+
+=item parameter() takes one year
+
+More than one argument was given.
+
+=back
+
+=head1 WHAT USES THIS MODULE
+
+Nothing on CPAN depends on Date::SundayLetter (checked 18 December 2026),
+and none of the author's other modules use it.
+
+Two related things to know about:
+
+=over 4
+
+=item Date::GoldenNumber
+
+Its companion for Easter tables, by the same author. It ships in the
+L<Date::Passover> distribution, although Date::Passover itself has not
+used it since version 2.00.
+
+=item DateTime::Event::Easter
+
+Has C<western_sunday_letter> and C<eastern_sunday_letter> (the Julian
+calendar's letters), and C<golden_number>, for L<DateTime> users. Its
+C<western_sunday_letter> gives the same letters as this module for every
+year the tests check.
+
+=back
+
+=head1 SEE ALSO
+
+L<Date::GoldenNumber>, L<DateTime::Event::Easter>, L<Date::Easter>,
+L<Date::Passover>
+
+L<https://en.wikipedia.org/wiki/Dominical_letter>, where Sunday letters are
+called dominical letters.
+
+I<The Oxford Companion to the Year>, by Bonnie Blackburn and Leofranc
+Holford-Strevens (Oxford University Press, 1999).
+
+Bugs and suggestions: L<https://github.com/rbowen/date-sundayletter/issues>.
+The DateTime project's mailing list, datetime@perl.org, is a good place to
+ask about calendars in general (see L<https://lists.perl.org/list/datetime.html>).
 
 =head1 AUTHOR
 
-	Rich Bowen
-	CPAN ID: RBOW
-	rbowen@rcbowen.com
-	http://www.rcbowen.com
+Rich Bowen (rbowen@rcbowen.com), CPAN ID RBOW
 
 =head1 LICENSE
 
@@ -85,15 +180,6 @@ distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
 WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 License for the specific language governing permissions and limitations
 under the License.
-
-=head1 SEE ALSO
-
- perl(1).
- Date::ICal
- Reefknot (http://reefknot.org/)
- Date::Easter
- Date::Passover
- Date::Leapyear
 
 =cut
 

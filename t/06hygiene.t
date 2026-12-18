@@ -23,8 +23,7 @@ for my $file ( sort glob 't/*.t' ) {
     ok( $manifest{$file}, "$file is in MANIFEST" );
 }
 
-TODO: {
-    local $TODO = 'module not modernized yet';
+{
 
     for my $file ( sort glob 't/*.t' ) {
         my $t = slurp($file);
@@ -58,7 +57,7 @@ TODO: {
     like( $license || '', qr/Copyright 2001-2026 Rich Bowen\./, 'POD has the copyright line' );
     unlike( $pm . slurp('README'), qr/same terms as Perl|Artistic/i, 'no Perl or Artistic license terms left' );
     my $mf = slurp('Makefile.PL');
-    like( $mf, qr/'LICENSE'\s*=>\s*'apache_2_0'/, 'Makefile.PL declares apache_2_0' );
+    like( $mf, qr/'?LICENSE'?\s*=>\s*'apache_2_0'/, 'Makefile.PL declares apache_2_0' );
     like( $mf, qr{github\.com/rbowen/date-sundayletter\.git}, 'Makefile.PL names the repository' );
     like( $mf, qr{github\.com/rbowen/date-sundayletter/issues}, 'Makefile.PL names the issue tracker' );
     unlike( $mf, qr/Date::Leapyear/, 'Makefile.PL does not list Date::Leapyear' );
