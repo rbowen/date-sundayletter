@@ -70,7 +70,9 @@ for my $file ( sort glob 't/*.t' ) {
     unlike( $pm . slurp('README'), qr/reefknot|drbacchus\@|Date::ICal|Sunday Latters|Knowing the makes/i,
         'dead links, old addresses and typos are gone' );
     like( $pm, qr/Date::GoldenNumber/, 'POD mentions Date::GoldenNumber' );
-    like( $pm, qr/Date::Passover/, 'POD says where Date::GoldenNumber lives' );
+    like( $pm, qr/own Date-GoldenNumber\s+distribution/, 'POD says where Date::GoldenNumber lives now' );
+    unlike( $pm, qr/ships in the\s+L<Date::Passover> distribution/, 'POD no longer says it ships in Date-Passover' );
+    like( $pm, qr/=item Date::Vruceleto/, 'POD mentions Date::Vruceleto, which points here' );
     like( $pm, qr/DateTime::Event::Easter/, 'POD mentions DateTime::Event::Easter' );
 
   SKIP: {

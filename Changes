@@ -50,3 +50,8 @@ Revision history for Perl extension Date::SundayLetter.
       The dead reefknot.org link, the old drbacchus.com address, the
       Date::ICal reference and two typos are gone. README is generated
       from the POD. Test coverage is 100%.
+
+1.16  2026-12-18
+    - WHAT USES THIS MODULE mentions Roman Pavlov's Date::Vruceleto,
+      which points here, and says Date::GoldenNumber is now in its own
+      Date-GoldenNumber distribution.

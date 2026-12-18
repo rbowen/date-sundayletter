@@ -7,7 +7,7 @@ require Exporter;
 our @ISA       = qw(Exporter);
 our @EXPORT    = qw( sundayletter letter );
 our @EXPORT_OK = qw( parameter );
-our $VERSION = '1.15';
+our $VERSION = '1.16';
 
 # Documentation {{{
 
@@ -128,15 +128,21 @@ More than one argument was given.
 Nothing on CPAN depends on Date::SundayLetter (checked 18 December 2026),
 and none of the author's other modules use it.
 
-Two related things to know about:
+Related modules to know about:
 
 =over 4
 
 =item Date::GoldenNumber
 
-Its companion for Easter tables, by the same author. It ships in the
-L<Date::Passover> distribution, although Date::Passover itself has not
-used it since version 2.00.
+Its companion for Easter tables, by the same author. It used to ship
+inside Date-Passover, and is now in its own Date-GoldenNumber
+distribution.
+
+=item Date::Vruceleto
+
+Roman Pavlov's module for the vruceleto, the Russian Sunday letters
+written in Cyrillic, and the 28-year solar cycle. It points here for the
+Western letters.
 
 =item DateTime::Event::Easter
 
